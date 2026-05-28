@@ -1,0 +1,44 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - link "S SIMS" [ref=e6] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=e7]: S
+          - generic [ref=e8]: SIMS
+        - navigation [ref=e9]
+        - generic [ref=e10]:
+          - button "Connect Wallet" [ref=e12]
+          - button "Sign Out" [active] [ref=e13]:
+            - img [ref=e14]
+            - text: Sign Out
+    - main [ref=e17]:
+      - generic [ref=e19]:
+        - link "Notifikasi" [ref=e20] [cursor=pointer]:
+          - /url: /dashboard/notifikasi
+          - img [ref=e21]
+        - generic [ref=e24]:
+          - generic:
+            - paragraph
+          - generic [ref=e27]: "?"
+      - generic [ref=e87]:
+        - generic [ref=e88]:
+          - link "Kembali ke Bimbingan" [ref=e89] [cursor=pointer]:
+            - /url: /dashboard/bimbingan
+            - img [ref=e90]
+            - text: Kembali ke Bimbingan
+          - heading "Mulai Sesi Bimbingan" [level=1] [ref=e92]
+          - paragraph [ref=e93]: Unggah draf skripsi dan berikan catatan untuk dosen pembimbing.
+        - generic [ref=e96]:
+          - img [ref=e97]
+          - generic [ref=e99]:
+            - paragraph [ref=e100]: Dosen pembimbing belum ditetapkan.
+            - paragraph [ref=e101]: Anda baru bisa mengajukan bimbingan setelah Koordinator menetapkan Pembimbing I/II.
+  - button "Open Next.js Dev Tools" [ref=e102] [cursor=pointer]:
+    - generic [ref=e105]:
+      - text: Rendering
+      - generic [ref=e106]:
+        - generic [ref=e107]: .
+        - generic [ref=e108]: .
+        - generic [ref=e109]: .
+  - alert [ref=e42]

@@ -1,0 +1,5 @@
+[     380ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3001/_next/static/chunks/09r7_next_dist_0x9v~yo._.js:2477
+[    1374ms] [LOG] [Fast Refresh] done in 1095ms @ http://localhost:3001/_next/static/chunks/09r7_next_dist_0x9v~yo._.js:2477
+[    1444ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3001/_next/static/chunks/09r7_next_dist_0x9v~yo._.js:2477
+[    1466ms] [LOG] [HMR] connected @ http://localhost:3001/_next/static/chunks/09r7_next_dist_0x9v~yo._.js:2477
+[    1926ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://esvvzuoukcysiggdincj.supabase.co/rest/v1/penetapan_dosen?select=id_mahasiswa&id_dosen=eq.f509c0b0-4199-4fe0-b512-bcc56d0808ea:0

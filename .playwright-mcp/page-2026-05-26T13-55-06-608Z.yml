@@ -1,0 +1,151 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e33] [cursor=pointer]:
+    - img [ref=e34]
+  - alert [ref=e37]
+  - generic [ref=e38]:
+    - complementary [ref=e39]:
+      - generic [ref=e40]:
+        - link "S SIMS" [ref=e42] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=e43]: S
+          - generic [ref=e44]: SIMS
+        - navigation [ref=e45]:
+          - link "Dashboard" [ref=e46] [cursor=pointer]:
+            - /url: /dashboard
+            - img [ref=e47]
+            - text: Dashboard
+          - link "Judul Skripsi" [ref=e52] [cursor=pointer]:
+            - /url: /dashboard/judul
+            - img [ref=e53]
+            - text: Judul Skripsi
+          - link "Bimbingan" [ref=e56] [cursor=pointer]:
+            - /url: /dashboard/bimbingan
+            - img [ref=e57]
+            - text: Bimbingan
+          - link "Sertifikat SBT" [ref=e62] [cursor=pointer]:
+            - /url: /dashboard/sbt
+            - img [ref=e63]
+            - text: Sertifikat SBT
+          - link "Profil & Kredensial" [ref=e66] [cursor=pointer]:
+            - /url: /dashboard/kredensial
+            - img [ref=e67]
+            - text: Profil & Kredensial
+          - link "Notifikasi" [ref=e71] [cursor=pointer]:
+            - /url: /dashboard/notifikasi
+            - img [ref=e72]
+            - text: Notifikasi
+        - generic [ref=e75]:
+          - button "Connect Wallet" [ref=e77]
+          - button "Sign Out" [ref=e78]:
+            - img [ref=e79]
+            - text: Sign Out
+    - main [ref=e82]:
+      - generic [ref=e84]:
+        - link "Notifikasi" [ref=e85] [cursor=pointer]:
+          - /url: /dashboard/notifikasi
+          - img [ref=e86]
+        - generic [ref=e89]:
+          - generic [ref=e90]:
+            - paragraph [ref=e91]: sarah
+            - paragraph [ref=e92]: mahasiswa
+          - generic [ref=e93]: SA
+      - generic [ref=e95]:
+        - generic [ref=e96]:
+          - heading "Halo, sarah" [level=1] [ref=e97]
+          - paragraph [ref=e98]:
+            - text: Sistem Aktif · Role
+            - generic [ref=e100]: mahasiswa
+        - generic [ref=e101]:
+          - generic [ref=e102]:
+            - generic [ref=e103]:
+              - generic [ref=e104]:
+                - generic [ref=e105]:
+                  - paragraph [ref=e106]: Academic Journey
+                  - heading "0 dari 6 tahap selesai" [level=2] [ref=e107]
+                - generic [ref=e108]:
+                  - paragraph [ref=e109]: 0%
+                  - paragraph [ref=e110]: Progress
+              - generic [ref=e112]:
+                - generic [ref=e113]: "1"
+                - generic [ref=e115]: "2"
+                - generic [ref=e117]: "3"
+                - generic [ref=e119]: "4"
+                - generic [ref=e121]: "5"
+                - generic [ref=e123]: "6"
+            - generic [ref=e124]:
+              - generic [ref=e125]:
+                - generic [ref=e126]:
+                  - img [ref=e128]
+                  - generic [ref=e130]:
+                    - paragraph [ref=e131]: Tahap 1
+                    - heading "Persetujuan Judul" [level=3] [ref=e132]
+                    - generic [ref=e134]:
+                      - img [ref=e135]
+                      - text: Pending
+                - link "Lanjutkan tahap ini →" [ref=e138] [cursor=pointer]:
+                  - /url: /dashboard/judul
+              - generic [ref=e140]:
+                - img [ref=e142]
+                - generic [ref=e145]:
+                  - paragraph [ref=e146]: Tahap 2
+                  - heading "Lulus Seminar Proposal" [level=3] [ref=e147]
+                  - generic [ref=e149]:
+                    - img [ref=e150]
+                    - text: Pending
+              - generic [ref=e154]:
+                - img [ref=e156]
+                - generic [ref=e159]:
+                  - paragraph [ref=e160]: Tahap 3
+                  - heading "Selesai Penelitian" [level=3] [ref=e161]
+                  - generic [ref=e163]:
+                    - img [ref=e164]
+                    - text: Pending
+              - generic [ref=e168]:
+                - img [ref=e170]
+                - generic [ref=e173]:
+                  - paragraph [ref=e174]: Tahap 4
+                  - heading "Lulus Seminar Hasil" [level=3] [ref=e175]
+                  - generic [ref=e177]:
+                    - img [ref=e178]
+                    - text: Pending
+              - generic [ref=e182]:
+                - img [ref=e184]
+                - generic [ref=e187]:
+                  - paragraph [ref=e188]: Tahap 5
+                  - heading "Lulus Sidang Akhir" [level=3] [ref=e189]
+                  - generic [ref=e191]:
+                    - img [ref=e192]
+                    - text: Pending
+              - generic [ref=e196]:
+                - img [ref=e198]
+                - generic [ref=e201]:
+                  - paragraph [ref=e202]: Tahap 6
+                  - heading "Pengumpulan Naskah Final" [level=3] [ref=e203]
+                  - generic [ref=e205]:
+                    - img [ref=e206]
+                    - text: Pending
+          - generic [ref=e209]:
+            - generic [ref=e210]:
+              - generic [ref=e211]:
+                - heading "Aktivitas Bimbingan Terbaru" [level=3] [ref=e213]
+                - link "Lihat semua" [ref=e214] [cursor=pointer]:
+                  - /url: /dashboard/bimbingan
+                  - text: Lihat semua
+                  - img [ref=e215]
+              - generic [ref=e217]:
+                - img [ref=e219]
+                - heading "Belum ada bimbingan" [level=3] [ref=e224]
+                - paragraph [ref=e225]: Mulai bimbingan pertama Anda dari menu Bimbingan.
+            - generic [ref=e226]:
+              - generic [ref=e227]:
+                - heading "Jadwal Mendatang" [level=3] [ref=e230]
+                - generic [ref=e231]:
+                  - img [ref=e233]
+                  - heading "Belum ada jadwal" [level=3] [ref=e235]
+                  - paragraph [ref=e236]: Jadwal sidang/seminar Anda akan muncul di sini.
+              - generic [ref=e237]:
+                - paragraph [ref=e238]: Status Judul
+                - generic [ref=e240]: Menunggu
+                - paragraph [ref=e241]: "Software Vulnerability Management in IoT Systems: A Systematic Mapping Study"
+                - link "Detail →" [ref=e242] [cursor=pointer]:
+                  - /url: /dashboard/judul

@@ -1,0 +1,25 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - link "S SIMS" [ref=e6] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=e7]: S
+          - generic [ref=e8]: SIMS
+        - navigation [ref=e9]
+        - generic [ref=e10]:
+          - button "Connect Wallet" [ref=e12]
+          - button "Sign Out" [ref=e13]:
+            - img [ref=e14]
+            - text: Sign Out
+    - main [ref=e17]:
+      - generic [ref=e19]:
+        - link "Notifikasi" [ref=e20] [cursor=pointer]:
+          - /url: /dashboard/notifikasi
+          - img [ref=e21]
+        - generic [ref=e24]:
+          - paragraph [ref=e26]: sarah
+          - generic [ref=e27]: SA
+  - button "Open Next.js Dev Tools" [ref=e37] [cursor=pointer]:
+    - img [ref=e38]
+  - alert [ref=e41]

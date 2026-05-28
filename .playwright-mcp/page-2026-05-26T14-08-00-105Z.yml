@@ -1,0 +1,38 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - link "S SIMS" [ref=e6] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=e7]: S
+          - generic [ref=e8]: SIMS
+        - navigation [ref=e9]
+        - generic [ref=e10]:
+          - button "Connect Wallet" [ref=e12]
+          - button "Sign Out" [active] [ref=e13]:
+            - img [ref=e14]
+            - text: Sign Out
+    - main [ref=e17]:
+      - generic [ref=e19]:
+        - link "Notifikasi" [ref=e20] [cursor=pointer]:
+          - /url: /dashboard/notifikasi
+          - img [ref=e21]
+        - generic [ref=e24]:
+          - generic:
+            - paragraph
+          - generic [ref=e25]: "?"
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - heading "Jadwal Sidang" [level=1] [ref=e29]
+          - paragraph [ref=e30]: Jadwal sidang mahasiswa bimbingan Anda. Klik untuk input nilai.
+        - generic [ref=e31]:
+          - img [ref=e70]
+          - paragraph [ref=e72]: Belum ada jadwal sidang.
+  - button "Open Next.js Dev Tools" [ref=e74] [cursor=pointer]:
+    - generic [ref=e77]:
+      - text: Rendering
+      - generic [ref=e78]:
+        - generic [ref=e79]: .
+        - generic [ref=e80]: .
+        - generic [ref=e81]: .
+  - alert [ref=e73]

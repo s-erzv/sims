@@ -1,0 +1,64 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - link "S SIMS" [ref=e6] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=e7]: S
+          - generic [ref=e8]: SIMS
+        - navigation [ref=e9]:
+          - link "Dashboard" [ref=e43] [cursor=pointer]:
+            - /url: /dashboard
+            - img [ref=e44]
+            - text: Dashboard
+          - link "Judul Skripsi" [ref=e49] [cursor=pointer]:
+            - /url: /dashboard/judul
+            - img [ref=e50]
+            - text: Judul Skripsi
+          - link "Bimbingan" [ref=e53] [cursor=pointer]:
+            - /url: /dashboard/bimbingan
+            - img [ref=e54]
+            - text: Bimbingan
+          - link "Sertifikat SBT" [ref=e59] [cursor=pointer]:
+            - /url: /dashboard/sbt
+            - img [ref=e60]
+            - text: Sertifikat SBT
+          - link "Profil & Kredensial" [ref=e63] [cursor=pointer]:
+            - /url: /dashboard/kredensial
+            - img [ref=e64]
+            - text: Profil & Kredensial
+          - link "Notifikasi" [ref=e68] [cursor=pointer]:
+            - /url: /dashboard/notifikasi
+            - img [ref=e69]
+            - text: Notifikasi
+        - generic [ref=e10]:
+          - button "Connect Wallet" [ref=e12]
+          - button "Sign Out" [ref=e13]:
+            - img [ref=e14]
+            - text: Sign Out
+    - main [ref=e17]:
+      - generic [ref=e19]:
+        - link "Notifikasi" [ref=e20] [cursor=pointer]:
+          - /url: /dashboard/notifikasi
+          - img [ref=e21]
+        - generic [ref=e24]:
+          - generic [ref=e25]:
+            - paragraph [ref=e26]: sarah
+            - paragraph [ref=e72]: mahasiswa
+          - generic [ref=e27]: SA
+      - generic [ref=e87]:
+        - generic [ref=e88]:
+          - link "Kembali ke Bimbingan" [ref=e89] [cursor=pointer]:
+            - /url: /dashboard/bimbingan
+            - img [ref=e90]
+            - text: Kembali ke Bimbingan
+          - heading "Mulai Sesi Bimbingan" [level=1] [ref=e92]
+          - paragraph [ref=e93]: Unggah draf skripsi dan berikan catatan untuk dosen pembimbing.
+        - generic [ref=e96]:
+          - img [ref=e97]
+          - generic [ref=e99]:
+            - paragraph [ref=e100]: Dosen pembimbing belum ditetapkan.
+            - paragraph [ref=e101]: Anda baru bisa mengajukan bimbingan setelah Koordinator menetapkan Pembimbing I/II.
+  - button "Open Next.js Dev Tools" [ref=e38] [cursor=pointer]:
+    - img [ref=e39]
+  - alert [ref=e42]

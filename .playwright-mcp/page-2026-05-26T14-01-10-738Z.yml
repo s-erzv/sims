@@ -1,0 +1,31 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - link "SIMS" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img [ref=e6]
+        - generic [ref=e9]: SIMS
+      - generic [ref=e10]:
+        - heading "Manajemen skripsi terverifikasi blockchain." [level=2] [ref=e11]:
+          - text: Manajemen skripsi
+          - text: terverifikasi blockchain.
+        - paragraph [ref=e12]: Dari pengajuan judul sampai sertifikat permanen di Sui Network — semua di satu portal akademik.
+      - paragraph [ref=e13]: © 2026 Prodi Biologi · FST UIN Jakarta
+    - generic [ref=e15]:
+      - heading "Masuk ke Akun" [level=1] [ref=e16]
+      - paragraph [ref=e17]: Masukkan email kampus dan password untuk melanjutkan.
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - generic [ref=e20]: Email
+          - textbox "nama@uinjkt.ac.id" [ref=e21]
+        - generic [ref=e22]:
+          - generic [ref=e23]: Password
+          - textbox "••••••••" [ref=e24]
+        - button "Masuk" [ref=e25]
+        - paragraph [ref=e26]:
+          - text: Belum punya akun?
+          - link "Daftar di sini" [ref=e27] [cursor=pointer]:
+            - /url: /register
+  - button "Open Next.js Dev Tools" [ref=e33] [cursor=pointer]:
+    - img [ref=e34]
+  - alert [ref=e37]
