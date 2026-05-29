@@ -63,18 +63,18 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
   const currentNav = navItems[role as keyof typeof navItems] ?? [];
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="px-6 pt-6 pb-4 flex items-center justify-between">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-indigo-600 text-white rounded-xl flex items-center justify-center font-black text-sm">
+    <div className="flex flex-col h-full bg-white">
+      <div className="px-8 pt-10 pb-8 flex items-center justify-between">
+        <Link href="/dashboard" className="flex items-center gap-3 group">
+          <div className="w-9 h-9 bg-violet-600 text-white rounded-xl flex items-center justify-center font-black text-sm transition-transform group-hover:rotate-6">
             S
           </div>
-          <span className="font-black text-lg tracking-tight text-neutral-900">SIMS</span>
+          <span className="font-black text-xl tracking-tighter text-neutral-900">SIMS</span>
         </Link>
         {onClose && (
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-400 md:hidden"
+            className="p-2 rounded-xl hover:bg-neutral-100 text-neutral-400 md:hidden"
             aria-label="Tutup menu"
           >
             <X size={20} />
@@ -82,7 +82,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
         )}
       </div>
 
-      <nav className="flex-1 px-3 space-y-0.5 overflow-y-auto">
+      <nav className="flex-1 px-4 space-y-1 overflow-y-auto">
         {currentNav.map((item) => {
           const Icon = item.icon;
           const isActive =
@@ -95,26 +95,26 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
               href={item.href}
               onClick={onClose}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors',
+                'flex items-center gap-3 px-4 py-3 rounded-2xl text-[13px] transition-all group',
                 isActive
-                  ? 'bg-indigo-50 text-indigo-700 font-bold'
-                  : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 font-medium',
+                  ? 'bg-violet-50 text-violet-700 font-bold shadow-sm shadow-violet-100/50'
+                  : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 font-bold uppercase tracking-wider',
               )}
             >
-              <Icon size={18} />
+              <Icon size={18} className={cn(isActive ? 'text-violet-600' : 'text-neutral-400 group-hover:text-neutral-900')} />
               {item.label}
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-4 border-t border-neutral-100 space-y-3">
-        <div className="flex justify-center scale-90 origin-center">
-          <ConnectButton />
+      <div className="p-6 border-t border-neutral-100 space-y-4">
+        <div className="flex justify-center">
+          <ConnectButton className="!rounded-2xl !bg-neutral-900 hover:!bg-violet-700 !transition-colors" />
         </div>
         <button
           onClick={signOut}
-          className="flex items-center gap-3 px-3 py-2.5 w-full text-sm font-medium text-red-500 hover:bg-red-50 rounded-xl transition-colors"
+          className="flex items-center gap-3 px-4 py-3 w-full text-[13px] font-bold uppercase tracking-wider text-red-500 hover:bg-red-50 rounded-2xl transition-colors"
         >
           <LogOut size={18} />
           Sign Out
@@ -131,29 +131,29 @@ export function Sidebar() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="fixed top-3 left-3 z-40 p-2 bg-white border border-neutral-200 rounded-xl shadow-sm md:hidden"
+        className="fixed top-4 left-4 z-40 p-3 bg-white border border-neutral-200 rounded-2xl shadow-xl shadow-neutral-200/50 md:hidden"
         aria-label="Buka menu"
       >
-        <Menu size={20} />
+        <Menu size={20} className="text-neutral-900" />
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 bg-black/40 z-40 md:hidden"
+          className="fixed inset-0 bg-neutral-900/40 backdrop-blur-sm z-40 md:hidden"
           onClick={() => setOpen(false)}
         />
       )}
 
       <aside
         className={cn(
-          'fixed top-0 left-0 h-full w-72 bg-white border-r border-neutral-100 z-50 transform transition-transform duration-300 md:hidden',
+          'fixed top-0 left-0 h-full w-80 bg-white border-r border-neutral-100 z-50 transform transition-transform duration-500 ease-in-out md:hidden',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
         <SidebarContent onClose={() => setOpen(false)} />
       </aside>
 
-      <aside className="hidden md:flex w-64 border-r border-neutral-100 bg-white flex-col h-screen sticky top-0 shrink-0">
+      <aside className="hidden md:flex w-72 border-r border-neutral-100 bg-white flex-col h-screen sticky top-0 shrink-0">
         <SidebarContent />
       </aside>
     </>
