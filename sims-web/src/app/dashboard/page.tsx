@@ -69,7 +69,7 @@ export default async function DashboardPage() {
 async function MahasiswaView({ userId }: { userId: string }) {
   const supabase = await createClient();
 
-  const [judulRes, sbtRes, upcomingRes, bimbinganRes] = await Promise.all([
+  const [judulRes, sbtRes, upcomingRes, bimbinganRes, allJadwalRes] = await Promise.all([
     supabase
       .from('judul')
       .select('*')
@@ -95,6 +95,10 @@ async function MahasiswaView({ userId }: { userId: string }) {
       .eq('id_mahasiswa', userId)
       .order('tanggal_bimbingan', { ascending: false })
       .limit(4),
+    supabase
+      .from('jadwal_sidang')
+      .select('id_jadwal, tipe, status, waktu_pelaksanaan')
+      .eq('id_mahasiswa', userId),
   ]);
 
   const judul = judulRes.data;
@@ -104,6 +108,27 @@ async function MahasiswaView({ userId }: { userId: string }) {
     Bimbingan,
     'id_bimbingan' | 'status' | 'tanggal_bimbingan' | 'id_dosen'
   >[];
+  const allJadwal = (allJadwalRes.data ?? []) as {
+    id_jadwal: number;
+    tipe: JadwalSidang['tipe'];
+    status: JadwalSidang['status'];
+    waktu_pelaksanaan: string;
+  }[];
+
+  // Penilaian needs jadwal ids, so this runs after the parallel batch above.
+  const jadwalIds = allJadwal.map((j) => j.id_jadwal);
+  const penilaianByJadwal = new Map<number, number[]>();
+  if (jadwalIds.length > 0) {
+    const { data: penilaianRows } = await supabase
+      .from('penilaian')
+      .select('id_jadwal, nilai_total')
+      .in('id_jadwal', jadwalIds);
+    for (const p of (penilaianRows ?? []) as { id_jadwal: number; nilai_total: number }[]) {
+      const arr = penilaianByJadwal.get(p.id_jadwal) ?? [];
+      arr.push(p.nilai_total);
+      penilaianByJadwal.set(p.id_jadwal, arr);
+    }
+  }
 
   const dosenIds = [...new Set(bimbingan.map((b) => b.id_dosen))];
   let dosenMap = new Map<string, string>();
@@ -115,14 +140,45 @@ async function MahasiswaView({ userId }: { userId: string }) {
     dosenMap = new Map((dosenProfiles ?? []).map((p) => [p.id, p.nama]));
   }
 
+  // Milestone progress derives from underlying business state, not just SBT
+  // mints. A milestone is "done in DB" when its prerequisite is met; SBT mint
+  // is shown separately via SBTBadge. M2 ("Selesai Penelitian") and M5
+  // ("Pengumpulan Naskah Final") rely on workflow flags that don't have a
+  // dedicated DB field yet, so they only flip to completed once the SBT is
+  // minted.
+  const PASS_THRESHOLD = 60;
+  const seminarPassed = (tipe: JadwalSidang['tipe']) => {
+    const candidates = allJadwal
+      .filter((j) => j.tipe === tipe && j.status === 'selesai')
+      .sort((a, b) => b.waktu_pelaksanaan.localeCompare(a.waktu_pelaksanaan));
+    for (const j of candidates) {
+      const scores = penilaianByJadwal.get(j.id_jadwal) ?? [];
+      if (scores.length === 0) continue;
+      const avg = scores.reduce((s, n) => s + n, 0) / scores.length;
+      if (avg >= PASS_THRESHOLD) return true;
+    }
+    return false;
+  };
+
   const sbtByType = new Map(sbts.map((s) => [s.milestone_type, s]));
-  const highestCompleted = sbts.length > 0 ? Math.max(...sbts.map((s) => s.milestone_type)) : -1;
+  const businessComplete: boolean[] = [
+    judul?.status === 'disetujui',
+    seminarPassed('seminar_proposal'),
+    false,
+    seminarPassed('seminar_hasil'),
+    seminarPassed('sidang_akhir'),
+    false,
+  ];
+  const isDone = (i: number) => businessComplete[i] || sbtByType.has(i);
+  const firstNotDone = Array.from({ length: MILESTONE_COUNT }, (_, i) => i).find(
+    (i) => !isDone(i),
+  );
 
   const milestones: MilestoneCardData[] = Array.from({ length: MILESTONE_COUNT }, (_, i) => {
     const sbt = sbtByType.get(i);
     let status: MilestoneStatus;
-    if (sbt) status = 'completed';
-    else if (i === highestCompleted + 1) status = 'in_progress';
+    if (isDone(i)) status = 'completed';
+    else if (i === firstNotDone) status = 'in_progress';
     else status = 'locked';
     return {
       type: i,
